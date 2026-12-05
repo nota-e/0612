@@ -38,13 +38,15 @@ TEST(IsPrimeTest, Composites) {
 // TODO: напиши тест для 1 (единица — не простое число).
 // Этот тест должен УПАСТЬ, потому что в функции баг.
 TEST(IsPrimeTest, One) {
-    // EXPECT_FALSE(isPrime(1));
+    EXPECT_FALSE(isPrime(1));
 }
 
 // TODO: напиши тест для 0 и отрицательных чисел.
 // Они тоже не простые. Эти тесты тоже должны УПАСТЬ.
 TEST(IsPrimeTest, ZeroAndNegative) {
-    // ...
+    EXPECT_FALSE(isPrime(0));
+    EXPECT_FALSE(isPrime(-1));
+    EXPECT_FALSE(isPrime(-5));
 }
 
 // ============================================================
@@ -89,12 +91,12 @@ TEST(AverageTest, Exact) {
 // Например, average({1, 2}) должен быть 1.5.
 // Этот тест должен УПАСТЬ (сейчас функция вернёт 1.0).
 TEST(AverageTest, Fractional) {
-    // EXPECT_DOUBLE_EQ(average({1, 2}), 1.5);
+    EXPECT_DOUBLE_EQ(average({1, 2}), 1.5);
 }
 
 // TODO (бонус): напиши тест для отрицательных чисел.
 // average({-1, -2}) должен быть -1.5.
 // Сейчас функция вернёт огромное число из-за приведения к unsigned.
 TEST(AverageTest, Negative) {
-    // ...
+    EXPECT_DOUBLE_EQ(average({-1, -2}), -1.5);
 }
